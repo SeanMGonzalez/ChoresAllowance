@@ -1,0 +1,16 @@
+{
+  "name": "chores-allowance",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix functions run build && npm --prefix web run build",
+    "deploy": "npm run build && firebase deploy"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

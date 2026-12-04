@@ -1,0 +1,20 @@
+rules_version = '2';
+
+// Chore photos: families/{familyId}/instances/{instanceId}/{file}
+// Any member of the family can view; members can add images; nobody edits or deletes.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /families/{fid}/instances/{iid}/{file} {
+      function inFamily() {
+        return request.auth != null
+          && firestore.exists(/databases/(default)/documents/users/$(request.auth.uid))
+          && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.familyId == fid;
+      }
+      allow read: if inFamily();
+      allow create: if inFamily()
+        && request.resource.size < 8 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+      allow update, delete: if false;
+    }
+  }
+}

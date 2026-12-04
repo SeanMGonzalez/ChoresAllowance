@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "skipLibCheck": true,
+    "rootDir": "..",
+    "outDir": "lib",
+    "sourceMap": true
+  },
+  "include": ["src", "../shared"],
+  "exclude": ["../shared/**/*.test.ts"]
+}
