@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { CHORE_CATALOG, findCatalogChore } from "../../../shared/catalog";
+import { CHORE_CATALOG, STARTER_CHORE_TITLES, findCatalogChore } from "../../../shared/catalog";
 import { DAY_NAMES, todayIn } from "../../../shared/dates";
 import { planForKid } from "../../../shared/plan";
 import { formatMoney } from "../../../shared/points";
@@ -265,7 +265,7 @@ function StarterChores({ onClose }: { onClose: () => void }) {
   const existing = new Set(chores.map((c) => c.title.toLowerCase()));
   const available = CHORE_CATALOG.filter((c) => !existing.has(c.title.toLowerCase()) && c.frequency !== "once");
   const [picked, setPicked] = useState<Set<string>>(
-    () => new Set(["Brush teeth (morning)", "Brush teeth (bedtime)", "Eat dinner", "Clear plate after dinner", "Clean room"].filter((t) => available.some((a) => a.title === t))),
+    () => new Set(STARTER_CHORE_TITLES.filter((t) => available.some((a) => a.title === t))),
   );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

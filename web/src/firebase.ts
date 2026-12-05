@@ -48,15 +48,26 @@ export const api = {
     { familyName: string; parentName: string; timezone: string; period: string; weekStartsOn: number; currency: string },
     { familyId: string; familyCode: string }
   >("createFamily"),
-  joinFamily: call<{ inviteCode: string; name: string }, { familyId: string }>("joinFamily"),
+  joinFamily: call<{ inviteCode: string; name?: string }, { familyId: string }>("joinFamily"),
+  inviteParentByEmail: call<{ email: string; name?: string }, { code: string }>("inviteParentByEmail"),
+  peekParentInvite: call<{ code: string }, { valid: boolean; familyName?: string; invitedBy?: string | null; email?: string | null }>("peekParentInvite"),
+  cancelParentInvite: call<{ code: string }, { ok: boolean }>("cancelParentInvite"),
   createParentInvite: call<Record<string, never>, { code: string; expiresAt: number }>("createParentInvite"),
   createKid: call<
-    { name: string; username: string; pin: string; allowance: number; age?: number; emoji: string; color: string },
+    { name: string; username?: string; pin?: string; allowance: number; age?: number; emoji: string; color: string },
     { memberId: string }
   >("createKid"),
-  setKidPin: call<{ memberId: string; pin: string }, { ok: boolean }>("setKidPin"),
+  setKidPin: call<{ memberId: string; pin: string; username?: string }, { ok: boolean; username?: string }>("setKidPin"),
   setKidGoogleEmail: call<{ memberId: string; email: string }, { ok: boolean }>("setKidGoogleEmail"),
-  claimKidAccount: call<Record<string, never>, { linked: boolean }>("claimKidAccount"),
+  claimKidAccount: call<Record<string, never>, { linked: boolean; role?: string }>("claimKidAccount"),
+  createKidInvite: call<{ memberId: string }, { code: string; expiresAt: number }>("createKidInvite"),
+  peekKidInvite: call<{ code: string }, { valid: boolean; kidName?: string; familyName?: string }>("peekKidInvite"),
+  redeemKidInvite: call<{ code: string }, { ok: boolean }>("redeemKidInvite"),
+  requestToJoin: call<{ name?: string; parentEmail: string }, { ok: boolean }>("requestToJoin"),
+  approveJoinRequest: call<{ uid: string; memberId?: string }, { memberId: string }>("approveJoinRequest"),
+  inviteKidByEmail: call<{ email: string }, { code: string }>("inviteKidByEmail"),
+  cancelKidInvite: call<{ code: string }, { ok: boolean }>("cancelKidInvite"),
+  declineJoinRequest: call<{ uid: string }, { ok: boolean }>("declineJoinRequest"),
   removeKid: call<{ memberId: string }, { ok: boolean }>("removeKid"),
   syncPeriod: call<Record<string, never>, { periodKey: string; created: number; removed: number; updated: number }>("syncPeriod"),
   /** Omit message to have the helper start the conversation (the 🤖 button). */
@@ -73,6 +84,11 @@ export function errorMessage(e: unknown): string {
     }
     if (msg.includes("auth/too-many-requests")) return "Too many tries. Wait a few minutes and try again.";
     if (msg.includes("auth/popup-closed-by-user")) return "Sign-in was cancelled.";
+    if (msg.includes("auth/operation-not-allowed")) {
+      return "Email sign-in links aren't switched on for this app yet. A parent needs to turn on Firebase console → Authentication → Sign-in method → Email/Password → Email link (passwordless sign-in). Until then, sign in with Google.";
+    }
+    if (msg.includes("auth/invalid-email")) return "That doesn't look like an email address.";
+    if (msg.includes("auth/quota-exceeded")) return "Too many sign-in emails today. Try again tomorrow, or sign in with Google.";
     return msg.replace(/^Firebase: /, "").replace(/\s*\[\d+\]$/, "");
   }
   return String(e);

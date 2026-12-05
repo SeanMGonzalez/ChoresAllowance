@@ -36,3 +36,6 @@ export function findCatalogChore(title: string): CatalogChore | undefined {
   const t = title.trim().toLowerCase();
   return CHORE_CATALOG.find((c) => c.title.toLowerCase() === t);
 }
+
+/** Chores a family starts with if a kid joins before any chores exist (and pre-ticked in "Add common chores"). */
+export const STARTER_CHORE_TITLES = ["Brush teeth (morning)", "Brush teeth (bedtime)", "Eat dinner", "Clear plate after dinner", "Clean room"];

@@ -43,7 +43,7 @@ export default function KidApp() {
         <Avatar member={me} size={56} />
         <div className="grow">
           <h1>Hi, {me.name}!</h1>
-          <div className="muted">{dayName(today)}, {shortDate(today)} · {periodLabel(period)}</div>
+          <div className="muted">{family.name} · {dayName(today)}, {shortDate(today)} · {periodLabel(period)}</div>
         </div>
         <button className="btn link small" onClick={() => setShowHistory(true)}>💰 My money</button>
       </header>
@@ -56,10 +56,17 @@ export default function KidApp() {
         </Section>
       )}
 
-      <Section title={`Today${daily.length ? ` · ${doneToday}/${daily.length}` : ""}`} emoji="☀️">
+      {instances.length === 0 && (
+        <section className="kid-section">
+          <h2><span>📋</span> No chores yet</h2>
+          <p className="muted empty">Your parent hasn't given you any chores this {family.period} yet. They'll show up here as soon as they do!</p>
+        </section>
+      )}
+
+      {instances.length > 0 && <Section title={`Today${daily.length ? ` · ${doneToday}/${daily.length}` : ""}`} emoji="☀️">
         {daily.length === 0 && <p className="muted empty">No daily chores today. 🎉</p>}
         {daily.map((i) => <ChoreRow key={i.id} inst={i} summary={summary} onOpen={openChore} />)}
-      </Section>
+      </Section>}
 
       {windowed.length > 0 && (
         <Section title="Sometime this week" emoji="📅">

@@ -316,3 +316,20 @@ button.card { border: none; font: inherit; text-align: left; cursor: pointer; co
 .chore-card .row { flex-wrap: wrap; row-gap: 2px; }
 .chore-card .row > .muted { white-space: nowrap; }
 .btn.robot-toggle.on { background: var(--brand); color: #fff; }
+.kid-row-wrap { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); }
+.kid-row-wrap > .list-row { flex: 1; min-width: 0; border-bottom: none; }
+.kid-row-wrap > .btn { flex-shrink: 0; white-space: nowrap; }
+@media (max-width: 520px) {
+  .kid-row-wrap { flex-wrap: wrap; padding-bottom: 8px; }
+  .kid-row-wrap > .btn { margin-left: 52px; }
+}
+details.more > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+details.more[open] > summary { margin-bottom: 8px; }
+.join-requests { border: 2px solid var(--brand); margin-bottom: 16px; }
+.join-request { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.join-request + .join-request { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
+a.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.avatar-placeholder { width: 40px; height: 40px; border-radius: 50%; background: var(--gray-bg); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.btn.link.inline { padding: 0; min-height: 0; display: inline; font-size: inherit; }
+.nudge { border: 2px solid #f59e0b; margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px; }
+.nudge > .grow { display: block; }

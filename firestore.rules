@@ -17,8 +17,18 @@ service cloud.firestore {
       allow write: if false;
     }
     match /familyCodes/{code} { allow read, write: if false; }
-    match /parentInvites/{code} { allow read, write: if false; }
+    // Parents can list their family's pending partner invites; changes go through Cloud Functions.
+    match /parentInvites/{code} {
+      allow read: if signedIn() && isParent(resource.data.familyId);
+      allow write: if false;
+    }
+    match /parentEmailInvites/{email} { allow read, write: if false; }
     match /kidGoogleEmails/{email} { allow read, write: if false; }
+    // Parents can list their family's pending kid invites; everything else goes through Cloud Functions.
+    match /kidInvites/{code} {
+      allow read: if signedIn() && isParent(resource.data.familyId);
+      allow write: if false;
+    }
 
     match /families/{fid} {
       allow read: if inFamily(fid);
@@ -35,6 +45,12 @@ service cloud.firestore {
         allow update: if isParent(fid)
           && changed().hasOnly(['name', 'allowance', 'age', 'emoji', 'color'])
           && (!('allowance' in request.resource.data) || (request.resource.data.allowance is number && request.resource.data.allowance >= 0));
+      }
+
+      // Kids asking to join (made by Cloud Functions); parents approve or decline.
+      match /joinRequests/{uid} {
+        allow read: if isParent(fid);
+        allow write: if false;
       }
 
       match /chores/{cid} {

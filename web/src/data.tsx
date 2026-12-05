@@ -153,6 +153,32 @@ export function useSubmitted(): ChoreInstance[] | undefined {
   return useCollection<ChoreInstance>(`families/${familyId}/instances`, [where("status", "==", "submitted")], []);
 }
 
+export interface JoinRequest { id: string; uid: string; email: string; name: string; at: number }
+
+/** Kids who asked to join this family (parents only). */
+export function useJoinRequests(): JoinRequest[] | undefined {
+  const { familyId, me } = useFamily();
+  return useCollection<JoinRequest>(me.role === "parent" ? `families/${familyId}/joinRequests` : null, [orderBy("at")], []);
+}
+
+export interface KidInvite { id: string; email?: string; memberId?: string; usedBy?: string; expiresAt: number; createdAt?: number }
+
+/** Kids invited by email who haven't signed in yet (parents only). */
+export function usePendingInvites(): KidInvite[] | undefined {
+  const { familyId, me } = useFamily();
+  const all = useCollection<KidInvite>(me.role === "parent" ? "kidInvites" : null, [where("familyId", "==", familyId)], [familyId]);
+  return all?.filter((i) => i.email && !i.memberId && !i.usedBy && i.expiresAt > Date.now());
+}
+
+export interface ParentInvite { id: string; email?: string; name?: string; usedBy?: string; expiresAt: number }
+
+/** Partners invited by email who haven't joined yet (parents only). */
+export function usePendingPartnerInvites(): ParentInvite[] | undefined {
+  const { familyId, me } = useFamily();
+  const all = useCollection<ParentInvite>(me.role === "parent" ? "parentInvites" : null, [where("familyId", "==", familyId)], [familyId]);
+  return all?.filter((i) => i.email && !i.usedBy && i.expiresAt > Date.now());
+}
+
 export function useMessages(instanceId: string): (ChatMessage & { id: string })[] | undefined {
   const { familyId } = useFamily();
   return useCollection<ChatMessage & { id: string }>(`families/${familyId}/instances/${instanceId}/messages`, [orderBy("at")], [instanceId]);

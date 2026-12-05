@@ -27,7 +27,8 @@ You need Node 20+ and a Google account.
 1. **Create a Firebase project** at <https://console.firebase.google.com>.
    - Switch it to the **Blaze (pay as you go)** plan. Cloud Functions and secrets need it. One family's usage stays well inside the free quotas. You can set a budget alert in Google Cloud Billing if you like.
 2. In the Firebase console:
-   - **Authentication → Sign-in method**: enable **Google** and **Email/Password**. Email/Password is how kids' name + PIN logins work; they never see an email.
+   - **Authentication → Sign-in method**: enable **Google** and **Email/Password**, and inside Email/Password also turn on **Email link (passwordless sign-in)**. Email/Password is how kids' name + PIN logins work (they never see an email); email links are how a partner invite signs your partner in.
+   - **Project settings → General → Public-facing name**: set it to something like "Chores". Firebase's sign-in emails use it.
    - **Firestore Database**: create it in production mode.
    - **Storage**: get started (default bucket).
    - **Project settings → Your apps**: add a **Web app**, and copy its config values.
@@ -53,10 +54,12 @@ You need Node 20+ and a Google account.
 ### First run
 
 1. Open the app on your phone → **I'm a parent** → sign in with Google → **Start a new family**.
-2. **Settings → Add kid** for each boy: name, a username, a 4-8 digit PIN (backup login), **their Google email** (so they can tap "Sign in with my Google account"), the full weekly or monthly allowance, and age (helps the helper pitch its explanations).
+2. **Settings → ✉️ Invite a kid** for each boy: type his Gmail address. That's all: Firebase emails him a sign-in link. On his tablet he taps it (or just opens the app, taps **I'm a kid**, and signs in with that Gmail). He shows up under Kids with the name on his Google account, the same allowance as his brother, and the chores his brother has. Change any of it by tapping him. Or he can ask: **I'm a kid** → sign in with Google → type your email; you tap **Approve**. (No Google account? Use **Add a kid with a PIN instead**.)
 3. **Chores → Add common chores** gives you brush teeth, eat dinner, clear plate, clean room and so on, with sensible effort levels. Edit them, or add your own with **+ New chore**. Write a clear **"What does done look like?"**: the kids see it, and the helper uses it.
-4. **Settings → Invite partner** gives you a one-time code. Your partner signs in with Google, chooses **Join my partner**, and enters it.
-5. On each tablet, open the app URL in **Chrome** → menu (⋮) → **Add to Home screen / Install app**. Open it → **I'm a kid** → **Sign in with my Google account** (or family code, username and PIN). They stay signed in. The first time they tap the 🎤 button, Chrome asks for microphone permission.
+4. **Settings → ✉️ Invite your partner**: type their email (and, optionally, what the kids call them). Firebase emails them a sign-in link; when they tap it, they're in as a parent. They can also sign in with Google using that email, or make a password on the invite page (Safari / iCloud Keychain saves it; "Forgot password?" emails a reset link). On iPhone, if invite links open in Chrome or the Google app, set Gmail → Settings → Default apps → Open web links in: Default browser app.
+5. On each tablet: Chrome menu (⋮) → **Add to Home screen / Install app**. The first time he taps 🎤, Chrome asks for microphone permission.
+
+Kids only see chores they're assigned to, and a kid is never left with none: a new kid gets the chores the other kids share (or every chore). If the family has no chores yet, the common starter chores (brush teeth ×2, eat dinner, clear plate, clean room) are created for them. Change any of it on the **Chores** tab.
 
 ## Day to day
 

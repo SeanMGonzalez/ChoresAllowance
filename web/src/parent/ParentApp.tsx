@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useFamily, useSubmitted } from "../data";
 import Board from "./Board";
+import JoinRequests from "./JoinRequests";
+import NoChoresNudge from "./NoChoresNudge";
 import ChoresAdmin from "./ChoresAdmin";
 import Money from "./Money";
 import Review from "./Review";
@@ -28,6 +30,8 @@ export default function ParentApp() {
         <h1>{family.name}</h1>
       </header>
       <main className="parent-main">
+        <JoinRequests />
+        <NoChoresNudge onAddChores={() => setTab("chores")} />
         {tab === "review" && <Review submitted={submitted} />}
         {tab === "kids" && <Board />}
         {tab === "chores" && <ChoresAdmin />}
